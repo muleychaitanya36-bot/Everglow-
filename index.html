@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071311">
+    <meta name="description" content="A little Christmas surprise, made just for you.">
+    <title>Everglow — A Christmas surprise</title>
+    <link rel="icon" href="assets/images/everglow-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/effects.js" defer></script>
+    <script src="js/countdown.js" defer></script>
+    <script src="js/surprise.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+    <canvas class="effects-canvas" id="effects-canvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Everglow home">
+        <span class="wordmark__spark" aria-hidden="true">✦</span>
+        EVERGLOW
+      </a>
+      <div class="topbar__right">
+        <span class="topbar__note"><span class="live-dot"></span> A little holiday magic</span>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on gentle holiday ambience">
+          <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"></path><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path><path class="sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg>
+          <span class="sound-toggle__label">Sound off</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span> THE NIGHT BEFORE THE MAGIC <span class="eyebrow__line"></span></p>
+          <h1 id="intro-title">Something magical<br>is <em>waiting for you...</em></h1>
+          <p class="hero-subtitle">A little Christmas surprise, made just for you <span aria-label="love">❤️</span></p>
+        </div>
+
+        <div class="countdown-card" id="countdown-card">
+          <p class="countdown-card__label">THE MAGIC BEGINS IN</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Time until Christmas">
+            <div class="time-unit"><span class="time-unit__number" data-time="days">00</span><span class="time-unit__label">DAYS</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-unit__number" data-time="hours">00</span><span class="time-unit__label">HOURS</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-unit__number" data-time="minutes">00</span><span class="time-unit__label">MINUTES</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit time-unit--seconds"><span class="time-unit__number" data-time="seconds">00</span><span class="time-unit__label">SECONDS</span></div>
+          </div>
+          <div class="countdown-card__footer">
+            <span class="timezone"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5V8l2.5 1.5"></path></svg> MIDNIGHT · INDIA STANDARD TIME</span>
+            <span class="countdown-card__star" aria-hidden="true">✦</span>
+          </div>
+        </div>
+
+        <button class="preview-link" id="preview-button" type="button">
+          <span class="preview-link__icon" aria-hidden="true">✧</span> A little curious? <span>Preview the magic</span>
+        </button>
+
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="ornament-star ornament-star--one">✧</span>
+          <span class="ornament-star ornament-star--two">✦</span>
+          <span class="ornament-star ornament-star--three">✧</span>
+          <span class="ornament-orb"></span>
+        </div>
+        <p class="intro-footer">MADE WITH ALL THE LOVE IN THE WORLD <span>·</span> FOR YOU</p>
+      </section>
+
+      <section class="celebration" id="celebration" aria-labelledby="celebration-title" aria-hidden="true">
+        <div class="celebration__content">
+          <p class="eyebrow celebration__eyebrow"><span class="eyebrow__line"></span> THE MOST WONDERFUL TIME <span class="eyebrow__line"></span></p>
+          <h2 id="celebration-title">MERRY CHRISTMAS,<br><em>CHAMP!</em> <span class="heart" aria-label="love">❤️</span></h2>
+          <p class="celebration__message">Tonight is all about you. You deserve all the happiness, laughter and magic in the world.</p>
+
+          <button class="gift-button" id="gift-button" type="button" aria-label="Open your Christmas present" aria-expanded="false" aria-controls="letter">
+            <span class="gift-halo" aria-hidden="true"></span>
+            <span class="gift-box" aria-hidden="true">
+              <span class="gift-box__lid"><span class="gift-box__bow"></span></span>
+              <span class="gift-box__body"><span class="gift-box__ribbon"></span><span class="gift-box__shine"></span></span>
+              <span class="gift-box__shadow"></span>
+            </span>
+            <span class="gift-instruction"><span class="gift-instruction__sparkle">✧</span> YOUR GIFT IS WAITING <span class="gift-instruction__sparkle">✧</span></span>
+            <span class="gift-cta">Tap to unwrap <span aria-hidden="true">↗</span></span>
+          </button>
+
+          <div class="letter-wrap" id="letter" aria-hidden="true">
+            <article class="letter-card">
+              <div class="letter-card__seal" aria-hidden="true">✦</div>
+              <p class="letter-card__eyebrow">A NOTE FROM THE HEART</p>
+              <div class="letter-copy" id="letter-copy"></div>
+              <span class="letter-card__flourish" aria-hidden="true">With love, always <span>♡</span></span>
+            </article>
+          </div>
+
+          <div class="celebration__actions">
+            <button class="replay-button" id="replay-button" type="button"><span aria-hidden="true">↻</span> Replay the surprise</button>
+            <span class="actions-divider" aria-hidden="true"></span>
+            <span class="always-note"><span class="always-note__spark">✦</span> This little magic is yours to keep</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="evergreen evergreen--left" aria-hidden="true">
+      <svg viewBox="0 0 170 340" role="presentation"><path class="tree-shadow" d="M83 11 55 65h19L39 108h22l-35 48h39l-47 60h49v80h34v-80h49l-47-60h39l-35-48h22L96 65h19L83 11Z"></path><path class="tree-highlight" d="m83 11-2 277H58v-22H18l47-60H26l35-48H39l35-43H55l28-54Z"></path><path class="tree-trunk" d="M72 271h22v69H72z"></path><circle class="tree-light light-a" cx="74" cy="103" r="3"></circle><circle class="tree-light light-b" cx="101" cy="151" r="3"></circle><circle class="tree-light light-c" cx="60" cy="192" r="3"></circle><circle class="tree-light light-d" cx="102" cy="232" r="3"></circle><circle class="tree-light light-e" cx="74" cy="256" r="3"></circle><path class="tree-garland" d="M62 88c33 14 42 21 29 34-13 13-38 17-44 31s21 17 42 26 26 18 12 30-42 14-50 29 17 17 38 24"></path></svg>
+    </div>
+    <div class="evergreen evergreen--right" aria-hidden="true">
+      <svg viewBox="0 0 170 340" role="presentation"><path class="tree-shadow" d="M83 11 55 65h19L39 108h22l-35 48h39l-47 60h49v80h34v-80h49l-47-60h39l-35-48h22L96 65h19L83 11Z"></path><path class="tree-highlight" d="m83 11-2 277H58v-22H18l47-60H26l35-48H39l35-43H55l28-54Z"></path><path class="tree-trunk" d="M72 271h22v69H72z"></path><circle class="tree-light light-a" cx="74" cy="103" r="3"></circle><circle class="tree-light light-b" cx="101" cy="151" r="3"></circle><circle class="tree-light light-c" cx="60" cy="192" r="3"></circle><circle class="tree-light light-d" cx="102" cy="232" r="3"></circle><circle class="tree-light light-e" cx="74" cy="256" r="3"></circle><path class="tree-garland" d="M62 88c33 14 42 21 29 34-13 13-38 17-44 31s21 17 42 26 26 18 12 30-42 14-50 29 17 17 38 24"></path></svg>
+    </div>
+
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="ceremony-flash" id="ceremony-flash" aria-hidden="true"></div>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </body>
+</html>
