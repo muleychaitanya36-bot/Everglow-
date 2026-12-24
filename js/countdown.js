@@ -1,6 +1,8 @@
 (() => {
   // 2026-12-25 00:00:00 Asia/Kolkata is 2026-12-24 18:30:00 UTC.
-  const TARGET_TIMESTAMP = Date.UTC(2026, 11, 24, 18, 30, 0);
+  // Set to false to restore the original Christmas countdown.
+  const UNLOCK_IMMEDIATELY = true;
+  const TARGET_TIMESTAMP = UNLOCK_IMMEDIATELY ? 0 : Date.UTC(2026, 11, 24, 18, 30, 0);
   const SECOND = 1000;
   const MINUTE = 60 * SECOND;
   const HOUR = 60 * MINUTE;
